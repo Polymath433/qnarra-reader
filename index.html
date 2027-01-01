@@ -2,8 +2,9 @@
 <html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-buGrdGZ88VL1Wa45NwJeA8D61kcJH/iv6UoH7aEE1aQ=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-buGrdGZ88VL1Wa45NwJeA8D61kcJH/iv6UoH7aEE1aQ=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Qnarra reader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 313 313'%3E%3Crect width='313' height='313' rx='70' fill='%230B1F3F'/%3E%3Cg transform='translate(17 21.5)' fill='none' stroke-linecap='round'%3E%3Cpath d='M51.6 129.1a83.3 83.3 0 1 0 166.6 0a83.3 83.3 0 1 0-166.6 0zM175 172L226.9 224.1' stroke='%23FFFFFF' stroke-width='19.9'/%3E%3Cpath d='M89 117.9v22.7M112 100.6v57.2M135 85v88.5M157.8 100.6v57.2M180.8 117.9v22.7' stroke='%2338D6C6' stroke-width='11.5'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Reads the moving code that the Qnarra phone app shows, through this computer's camera, and gives back the text to copy. Nothing is saved or sent.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
@@ -17,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:28px 20px 40px}
 h1{font-size:32px;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
-p{margin:0 0 14px}.soft{color:var(--soft);font-size:15px}
+p{margin:0 0 14px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:22px}.logo{width:48px;height:48px;flex:none}.soft{color:var(--soft);font-size:15px}
 button{font:inherit;font-weight:600;min-height:52px;padding:0 24px;border-radius:26px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
@@ -36,6 +37,7 @@ progress::-moz-progress-bar{background:var(--ok)}
 <body>
 <main>
   <section id="start">
+    <p class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 313 313"><rect width="313" height="313" rx="70" fill="#0B1F3F"/><g transform="translate(17 21.5)" fill="none" stroke-linecap="round"><path d="M51.6 129.1a83.3 83.3 0 1 0 166.6 0a83.3 83.3 0 1 0-166.6 0zM175 172L226.9 224.1" stroke="#FFFFFF" stroke-width="19.9"/><path d="M89 117.9v22.7M112 100.6v57.2M135 85v88.5M157.8 100.6v57.2M180.8 117.9v22.7" stroke="#38D6C6" stroke-width="11.5"/></g></svg> Qnarra</p>
     <h1>Bring in a narrative</h1>
     <p>In Qnarra on your phone, tap <b>Send narrative</b>, then <b>Show QR code</b>. Then start the camera here and hold the phone up to it, about a hand’s length away. It also reads the codes from <b>Handheld scanner</b>.</p>
     <p id="problem" class="bad" role="alert" hidden></p>
